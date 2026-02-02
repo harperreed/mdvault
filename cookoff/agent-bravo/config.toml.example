@@ -1,0 +1,16 @@
+# mdfriend configuration
+# Place this at ~/.config/mdfriend/config.toml
+
+[perkeep]
+server = "http://localhost:3179"
+
+[workdir]
+path = "~/notes"
+ignore = ["*.tmp", ".DS_Store"]
+
+[editor]
+command = "vim"  # or "code --wait", "nvim", etc.
+
+[daemon]
+socket = "/tmp/mdfriend.sock"
+debounce_ms = 500
