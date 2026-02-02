@@ -9,7 +9,7 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/harper/mdfriend/internal/index"
+	"github.com/harperreed/mdvault/internal/index"
 )
 
 func setupTestApp(t *testing.T) (*App, string) {

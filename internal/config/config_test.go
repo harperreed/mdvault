@@ -15,8 +15,8 @@ func TestDefault(t *testing.T) {
 		t.Errorf("Perkeep.Server = %q, want %q", cfg.Perkeep.Server, "http://localhost:3179")
 	}
 
-	if cfg.Daemon.Socket != "/tmp/mdfriend.sock" {
-		t.Errorf("Daemon.Socket = %q, want %q", cfg.Daemon.Socket, "/tmp/mdfriend.sock")
+	if cfg.Daemon.Socket != "/tmp/mdvault.sock" {
+		t.Errorf("Daemon.Socket = %q, want %q", cfg.Daemon.Socket, "/tmp/mdvault.sock")
 	}
 
 	if cfg.Daemon.DebounceMs != 500 {

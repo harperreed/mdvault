@@ -1,10 +1,10 @@
-# mdfriend Design
+# mdvault Design
 
 A TUI markdown manager and knowledge base backed by Perkeep.
 
 ## Summary
 
-mdfriend is a Go CLI tool with two modes: a sync daemon that watches a local workdir of markdown files and syncs them to a Perkeep instance, and a bubbletea-based TUI for browsing, linking, and editing notes.
+mdvault is a Go CLI tool with two modes: a sync daemon that watches a local workdir of markdown files and syncs them to a Perkeep instance, and a bubbletea-based TUI for browsing, linking, and editing notes.
 
 ## Core Decisions
 
@@ -18,14 +18,14 @@ mdfriend is a Go CLI tool with two modes: a sync daemon that watches a local wor
 
 ## Architecture
 
-Single binary: `mdfriend daemon` and `mdfriend tui`.
+Single binary: `mdvault daemon` and `mdvault tui`.
 
 ### Packages
 
 - `pkg/perkeep` — Thin wrapper around Perkeep client libs. Permanode CRUD, blob uploads, attribute queries (title, tags, camliContent).
 - `pkg/index` — In-memory index built from the workdir. Parses markdown for `[[wiki-links]]` and `#tags`, builds backlink graph, maintains file-to-permanode mapping.
 - `pkg/watcher` — Filesystem watcher (fsnotify). Detects changes to `.md` files and referenced assets. Debounces rapid saves, queues sync operations.
-- `pkg/sync` — Bidirectional sync logic. Local change: parse, update index, upload to Perkeep. Startup: pull remote changes newer than local cache. Conflict strategy: last-write-wins, losers go to `.mdfriend/conflicts/`.
+- `pkg/sync` — Bidirectional sync logic. Local change: parse, update index, upload to Perkeep. Startup: pull remote changes newer than local cache. Conflict strategy: last-write-wins, losers go to `.mdvault/conflicts/`.
 - `cmd/daemon` — Long-running process wiring watcher + sync. Exposes Unix socket API for TUI to query index state.
 - `cmd/tui` — Bubbletea app connecting to daemon socket. Renders file tree, backlinks panel, tag filter. Handles inline editing and $EDITOR shell-out.
 
@@ -42,7 +42,7 @@ Watcher ignores self-triggered events from sync pulls.
 
 ### Config
 
-`~/.config/mdfriend/config.toml`:
+`~/.config/mdvault/config.toml`:
 
 ```toml
 [perkeep]
@@ -56,7 +56,7 @@ ignore = ["*.tmp", ".DS_Store"]
 command = "$EDITOR"
 
 [daemon]
-socket = "/tmp/mdfriend.sock"
+socket = "/tmp/mdvault.sock"
 debounce_ms = 500
 ```
 
@@ -72,7 +72,7 @@ Each note is a permanode with:
 
 ```
 ┌─────────────────────────────────────────────────┐
-│ [mdfriend] ~/notes                    [tags: #] │
+│ [mdvault] ~/notes                    [tags: #] │
 ├──────────────┬──────────────────────────────────┤
 │ File Tree    │ Note Content / Editor            │
 │              │                                  │

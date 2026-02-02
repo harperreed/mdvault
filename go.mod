@@ -1,4 +1,4 @@
-module github.com/harper/mdfriend
+module github.com/harperreed/mdvault
 
 go 1.25.3
 

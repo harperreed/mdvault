@@ -13,7 +13,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/harper/mdfriend/internal/domain"
+	"github.com/harperreed/mdvault/internal/domain"
 )
 
 // Client is an HTTP-based implementation of the Storage interface.
@@ -104,7 +104,7 @@ func (c *Client) PutNote(ctx context.Context, note *domain.Note) (string, error)
 	claims := []claim{
 		{Attr: "title", Value: note.Title},
 		{Attr: "camliContent", Value: contentRef},
-		{Attr: "mdfriend:path", Value: note.Path},
+		{Attr: "mdvault:path", Value: note.Path},
 	}
 
 	if err := c.setClaims(ctx, permanodeRef, claims); err != nil {
@@ -142,7 +142,7 @@ func (c *Client) GetNote(ctx context.Context, permanodeRef string) (*domain.Note
 	}
 
 	note := &domain.Note{
-		Path:         attrs["mdfriend:path"],
+		Path:         attrs["mdvault:path"],
 		Title:        attrs["title"],
 		Content:      string(content),
 		PermanodeRef: permanodeRef,
@@ -158,7 +158,7 @@ func (c *Client) GetNote(ctx context.Context, permanodeRef string) (*domain.Note
 
 // ListNotes returns all known notes from the storage.
 func (c *Client) ListNotes(ctx context.Context) ([]*domain.Note, error) {
-	refs, err := c.searchByAttribute(ctx, "mdfriend:path")
+	refs, err := c.searchByAttribute(ctx, "mdvault:path")
 	if err != nil {
 		return nil, fmt.Errorf("search notes: %w", err)
 	}

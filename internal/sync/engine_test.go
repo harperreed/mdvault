@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/harper/mdfriend/internal/domain"
-	"github.com/harper/mdfriend/internal/index"
-	"github.com/harper/mdfriend/internal/perkeep"
+	"github.com/harperreed/mdvault/internal/domain"
+	"github.com/harperreed/mdvault/internal/index"
+	"github.com/harperreed/mdvault/internal/perkeep"
 )
 
 func TestHandleCreateEvent(t *testing.T) {
@@ -205,7 +205,7 @@ func TestPullRemoteConflict(t *testing.T) {
 	}
 
 	// Verify conflict file was saved
-	conflictDir := filepath.Join(dir, ".mdfriend", "conflicts")
+	conflictDir := filepath.Join(dir, ".mdvault", "conflicts")
 	entries, err := os.ReadDir(conflictDir)
 	if err != nil {
 		t.Fatalf("conflict dir not created: %v", err)
@@ -251,7 +251,7 @@ func TestPullRemoteNoConflictWhenSame(t *testing.T) {
 	}
 
 	// No conflict file should exist
-	conflictDir := filepath.Join(dir, ".mdfriend", "conflicts")
+	conflictDir := filepath.Join(dir, ".mdvault", "conflicts")
 	_, err := os.ReadDir(conflictDir)
 	if err == nil {
 		t.Error("conflict dir should not exist when content is the same")

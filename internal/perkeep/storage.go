@@ -6,7 +6,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/harper/mdfriend/internal/domain"
+	"github.com/harperreed/mdvault/internal/domain"
 )
 
 // Storage defines the interface for note persistence operations.

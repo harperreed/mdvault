@@ -10,10 +10,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/harper/mdfriend/internal/domain"
-	"github.com/harper/mdfriend/internal/index"
-	"github.com/harper/mdfriend/internal/parser"
-	"github.com/harper/mdfriend/internal/perkeep"
+	"github.com/harperreed/mdvault/internal/domain"
+	"github.com/harperreed/mdvault/internal/index"
+	"github.com/harperreed/mdvault/internal/parser"
+	"github.com/harperreed/mdvault/internal/perkeep"
 )
 
 // Engine handles synchronization between the local workdir and Perkeep storage.
@@ -37,7 +37,7 @@ type Suppressible interface {
 func New(workdir string, storage perkeep.Storage, idx *index.Index) *Engine {
 	return &Engine{
 		workdir:     workdir,
-		conflictDir: filepath.Join(workdir, ".mdfriend", "conflicts"),
+		conflictDir: filepath.Join(workdir, ".mdvault", "conflicts"),
 		storage:     storage,
 		index:       idx,
 		pathToRef:   make(map[string]string),

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/harper/mdfriend/internal/domain"
-	"github.com/harper/mdfriend/internal/parser"
+	"github.com/harperreed/mdvault/internal/domain"
+	"github.com/harperreed/mdvault/internal/parser"
 )
 
 // Index is the in-memory index of all notes in the workdir.

@@ -9,7 +9,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/harper/mdfriend/internal/domain"
+	"github.com/harperreed/mdvault/internal/domain"
 )
 
 func TestMockStoragePutAndGet(t *testing.T) {
@@ -186,7 +186,7 @@ func TestClientHTTPDescribe(t *testing.T) {
 						"permanode": map[string]interface{}{
 							"attr": map[string][]string{
 								"title":         {"Test Note"},
-								"mdfriend:path": {"test.md"},
+								"mdvault:path": {"test.md"},
 								"camliContent":  {"sha1-abc123"},
 							},
 						},
@@ -210,8 +210,8 @@ func TestClientHTTPDescribe(t *testing.T) {
 	if attrs["title"] != "Test Note" {
 		t.Errorf("title = %q, want %q", attrs["title"], "Test Note")
 	}
-	if attrs["mdfriend:path"] != "test.md" {
-		t.Errorf("path = %q, want %q", attrs["mdfriend:path"], "test.md")
+	if attrs["mdvault:path"] != "test.md" {
+		t.Errorf("path = %q, want %q", attrs["mdvault:path"], "test.md")
 	}
 }
 
@@ -233,7 +233,7 @@ func TestClientHTTPSearch(t *testing.T) {
 
 	client := NewClient(server.URL, "")
 	client.searchRoot = "/my-search/"
-	refs, err := client.searchByAttribute(context.Background(), "mdfriend:path")
+	refs, err := client.searchByAttribute(context.Background(), "mdvault:path")
 	if err != nil {
 		t.Fatalf("search failed: %v", err)
 	}

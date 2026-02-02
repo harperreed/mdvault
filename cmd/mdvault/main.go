@@ -1,4 +1,4 @@
-// ABOUTME: Entry point for mdfriend - a TUI markdown manager backed by Perkeep.
+// ABOUTME: Entry point for mdvault - a TUI markdown manager backed by Perkeep.
 // ABOUTME: Supports 'daemon' and 'tui' subcommands for background sync and interactive use.
 package main
 
@@ -11,13 +11,13 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/harper/mdfriend/internal/config"
-	"github.com/harper/mdfriend/internal/daemon"
-	"github.com/harper/mdfriend/internal/index"
-	"github.com/harper/mdfriend/internal/perkeep"
-	syncpkg "github.com/harper/mdfriend/internal/sync"
-	"github.com/harper/mdfriend/internal/tui"
-	"github.com/harper/mdfriend/internal/watcher"
+	"github.com/harperreed/mdvault/internal/config"
+	"github.com/harperreed/mdvault/internal/daemon"
+	"github.com/harperreed/mdvault/internal/index"
+	"github.com/harperreed/mdvault/internal/perkeep"
+	syncpkg "github.com/harperreed/mdvault/internal/sync"
+	"github.com/harperreed/mdvault/internal/tui"
+	"github.com/harperreed/mdvault/internal/watcher"
 )
 
 func main() {
@@ -83,7 +83,7 @@ func runDaemon(cfg config.Config) error {
 		return fmt.Errorf("start daemon: %w", err)
 	}
 
-	fmt.Printf("mdfriend daemon started (socket: %s, workdir: %s)\n", cfg.Daemon.Socket, cfg.Workdir.Path)
+	fmt.Printf("mdvault daemon started (socket: %s, workdir: %s)\n", cfg.Daemon.Socket, cfg.Workdir.Path)
 
 	// Wait for signal
 	<-ctx.Done()
@@ -116,10 +116,10 @@ func runTUI(cfg config.Config) error {
 }
 
 func printUsage() {
-	fmt.Fprintf(os.Stderr, `mdfriend - TUI markdown manager backed by Perkeep
+	fmt.Fprintf(os.Stderr, `mdvault - TUI markdown manager backed by Perkeep
 
 Usage:
-  mdfriend <command>
+  mdvault <command>
 
 Commands:
   daemon    Start the background daemon (watches files, syncs to Perkeep)
@@ -127,7 +127,7 @@ Commands:
   help      Show this help message
 
 Configuration:
-  ~/.config/mdfriend/config.toml
+  ~/.config/mdvault/config.toml
 
 `)
 }

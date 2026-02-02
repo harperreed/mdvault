@@ -1,4 +1,4 @@
-// ABOUTME: Client for connecting to the mdfriend daemon over Unix socket.
+// ABOUTME: Client for connecting to the mdvault daemon over Unix socket.
 // ABOUTME: Used by the TUI to query the daemon for notes, backlinks, and tags.
 package daemon
 
@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"net"
 
-	"github.com/harper/mdfriend/internal/domain"
+	"github.com/harperreed/mdvault/internal/domain"
 )
 
 // Client connects to the daemon server over a Unix socket.

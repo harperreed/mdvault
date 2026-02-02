@@ -13,8 +13,8 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/harper/mdfriend/internal/daemon"
-	"github.com/harper/mdfriend/internal/index"
+	"github.com/harperreed/mdvault/internal/daemon"
+	"github.com/harperreed/mdvault/internal/index"
 )
 
 // Focus represents which panel has keyboard focus.
@@ -26,7 +26,7 @@ const (
 	FocusBacklinks
 )
 
-// App is the top-level bubbletea model for mdfriend.
+// App is the top-level bubbletea model for mdvault.
 type App struct {
 	// Components
 	fileTree  *FileTree

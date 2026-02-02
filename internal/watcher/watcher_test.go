@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/fsnotify/fsnotify"
-	"github.com/harper/mdfriend/internal/domain"
+	"github.com/harperreed/mdvault/internal/domain"
 )
 
 func TestWatcherDetectsCreate(t *testing.T) {

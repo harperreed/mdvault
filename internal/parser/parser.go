@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/harper/mdfriend/internal/domain"
+	"github.com/harperreed/mdvault/internal/domain"
 )
 
 var (

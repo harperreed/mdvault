@@ -1,4 +1,4 @@
-// ABOUTME: Core domain types for mdfriend - Note, WikiLink, Tag, and FileNode.
+// ABOUTME: Core domain types for mdvault - Note, WikiLink, Tag, and FileNode.
 // ABOUTME: These types define the data model shared across all packages.
 package domain
 

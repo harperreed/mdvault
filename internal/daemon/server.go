@@ -11,11 +11,11 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/harper/mdfriend/internal/domain"
-	"github.com/harper/mdfriend/internal/index"
-	"github.com/harper/mdfriend/internal/parser"
-	syncpkg "github.com/harper/mdfriend/internal/sync"
-	"github.com/harper/mdfriend/internal/watcher"
+	"github.com/harperreed/mdvault/internal/domain"
+	"github.com/harperreed/mdvault/internal/index"
+	"github.com/harperreed/mdvault/internal/parser"
+	syncpkg "github.com/harperreed/mdvault/internal/sync"
+	"github.com/harperreed/mdvault/internal/watcher"
 )
 
 // Server is the daemon that wires together the watcher, sync engine, and index.

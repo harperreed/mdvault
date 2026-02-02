@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/harper/mdfriend/internal/domain"
+	"github.com/harperreed/mdvault/internal/domain"
 )
 
 // MockStorage is an in-memory implementation of Storage for testing.

@@ -5,7 +5,7 @@ package parser
 import (
 	"testing"
 
-	"github.com/harper/mdfriend/internal/domain"
+	"github.com/harperreed/mdvault/internal/domain"
 )
 
 func TestExtractTitle(t *testing.T) {

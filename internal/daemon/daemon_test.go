@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/harper/mdfriend/internal/index"
-	"github.com/harper/mdfriend/internal/perkeep"
-	syncpkg "github.com/harper/mdfriend/internal/sync"
-	"github.com/harper/mdfriend/internal/watcher"
+	"github.com/harperreed/mdvault/internal/index"
+	"github.com/harperreed/mdvault/internal/perkeep"
+	syncpkg "github.com/harperreed/mdvault/internal/sync"
+	"github.com/harperreed/mdvault/internal/watcher"
 )
 
 func setupTestDaemon(t *testing.T) (*Server, *Client, func()) {

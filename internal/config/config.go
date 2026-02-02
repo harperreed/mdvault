@@ -1,5 +1,5 @@
-// ABOUTME: Configuration loading and defaults for mdfriend.
-// ABOUTME: Reads from ~/.config/mdfriend/config.toml with sensible defaults.
+// ABOUTME: Configuration loading and defaults for mdvault.
+// ABOUTME: Reads from ~/.config/mdvault/config.toml with sensible defaults.
 package config
 
 import (
@@ -9,7 +9,7 @@ import (
 	"github.com/BurntSushi/toml"
 )
 
-// Config holds all mdfriend configuration.
+// Config holds all mdvault configuration.
 type Config struct {
 	Perkeep PerkeepConfig `toml:"perkeep"`
 	Workdir WorkdirConfig `toml:"workdir"`
@@ -55,7 +55,7 @@ func Default() Config {
 			Command: editorDefault(),
 		},
 		Daemon: DaemonConfig{
-			Socket:     "/tmp/mdfriend.sock",
+			Socket:     "/tmp/mdvault.sock",
 			DebounceMs: 500,
 		},
 	}
@@ -95,7 +95,7 @@ func defaultConfigPath() string {
 	if err != nil {
 		configDir = filepath.Join(os.Getenv("HOME"), ".config")
 	}
-	return filepath.Join(configDir, "mdfriend", "config.toml")
+	return filepath.Join(configDir, "mdvault", "config.toml")
 }
 
 // expandHome replaces a leading ~ with the user's home directory.
